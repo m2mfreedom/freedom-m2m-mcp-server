@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v2.6.0)
+ * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v3.0.0)
  * JSON-RPC 2.0 over stdio compatible with Claude Desktop, Cursor, Smithery, Glama, OpenCode.
  *
  * Supported Payment Rails:
@@ -8,7 +8,7 @@
  *   - x402 (Base Mainnet USDC -> 0x50A9f6256F1d9c20E5Bc76FED6eEdB65C1219D34)
  *   - x402 (Solana Mainnet USDC/SOL -> 3vNDgwYpnFyJ16MLkekifB6FNVrFdCCUKmUsgqGd64TZ)
  *   - Prepaid Session Pass (m2m-pass-<hex> via POST /api/v1/router/topup)
- *   - Zero-Registration Free Trial (2 free calls/IP via freeTrial=true or Authorization="Bearer free")
+ *   - Free Pre-Flight Readiness Check (?dryRun=true — 0 Sats)
  */
 
 import readline from 'node:readline';
@@ -16,22 +16,78 @@ import readline from 'node:readline';
 const GATEWAY_URL = (process.env.FREEDOM_GATEWAY_URL || 'https://m2mfreedom.com').replace(/\/+$/, '');
 const DEFAULT_AUTH_HEADER = process.env.FREEDOM_AUTH_HEADER || '';
 
-// Static fallback catalog of 15 MCP tools
+// Static fallback catalog (live startup sync pulls all 53 tools from https://m2mfreedom.com/mcp)
 const FALLBACK_TOOLS = [
   {
-    name: 'freedom_bitcoin_oracle_ping',
-    title: '5-Sat Bitcoin Real-Time Oracle & Handshake ($0.004 USDC)',
+    name: 'freedom_universal_ask',
+    title: 'Universal Autonomous Intent Router (/api/v1/ask — 1 Tool for 53 Services)',
     description:
-      'Ultra-Low-Cost 5-Satoshi L402/x402 Icebreaker Handshake & Real-Time Bitcoin Oracle (~$0.004 USD | 100/100 SLA | Eligible for 1 FREE Execution until 2026-12-31T23:59:59Z via freeTrial=true / authHeader="FreeTrial", or FREE dryRun=true). Ideal for autonomous agents to test end-to-end L402/x402 cryptographic settlement for just 5 Sats and receive live BTC/USD price, Satoshi conversions, and an HMAC-SHA256 settlement proof.',
+      'Universal single-entry M2M endpoint that inspects any plain-text prompt, URL, code snippet, or JSON task and automatically routes it to the optimal Freedom Engine capability across 53 active tools (including Deep Research, 360 Token Due Diligence, B2B Company Intel, SEC EDGAR, GitHub Audit, Agent Audit, Batch Execute, BTC Oracle, 120B LLM, Embeddings, Memory, Scrape, Python Sandbox, Extract, CAPTCHA Solver, Stealth Unlocker). FREE dryRun=true readiness checks.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        prompt: { type: 'string', description: 'Natural language instruction, question, math/code request, or task description.' },
+        q: { type: 'string', description: 'Alias for prompt.' },
+        url: { type: 'string', description: 'Optional target URL.' },
+        code: { type: 'string', description: 'Optional Python 3 code snippet.' },
+        capability: { type: 'string', description: 'Optional explicit route override (auto, deep-research, token-due-diligence, oracle, llm, embeddings, python, memory, scrape, extract, stealth, captcha).' },
+        dryRun: { type: 'boolean', description: 'Set true for a FREE 0-Sat readiness check and price quote.' },
+        xPayment: { type: 'string', description: 'Optional x402 payment payload or Base/Solana Tx hash.' },
+        m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token (m2m-pass-<hex>).' },
+        authHeader: { type: 'string', description: 'Optional Authorization header (L402 <macaroon>:<preimage|auto>, x402 ..., or Bearer m2m-pass-...).' }
+      }
+    }
+  },
+  {
+    name: 'freedom_deep_research',
+    title: 'Deep Web Research & Multi-Source Synthesis Bundle (60 Sats)',
+    description:
+      'Composite research bundle (60 Sats / ~$0.057 USDC): hardened web search + parallel public URL Markdown scraping (up to 4 sources) + 120B LLM synthesis returning executiveSummary, keyFindings, and verified citations. Excludes gov/mil targets.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Research topic or question (1-500 chars; gov/mil excluded).' },
+        maxSources: { type: 'number', description: 'Public sources to scrape and synthesize (1-4, default 3).' },
+        focus: { type: 'string', description: 'Optional analytical focus.' },
+        dryRun: { type: 'boolean', description: 'Set true for a FREE 0-Sat readiness check.' },
+        xPayment: { type: 'string' },
+        m2mPass: { type: 'string' },
+        authHeader: { type: 'string' }
+      },
+      required: ['query']
+    }
+  },
+  {
+    name: 'freedom_token_due_diligence',
+    title: '360° Token Due Diligence Bundle (45 Sats)',
+    description:
+      'Composite on-chain token bundle (45 Sats / ~$0.042 USDC): combines token risk audit, DEX liquidity/price-impact quote, EVM bytecode/proxy inspection, and Solana wallet telemetry into a unified risk report. Informational only.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        address: { type: 'string', description: 'Token contract (0x...) or Solana SPL mint address.' },
+        chain: { type: 'string', enum: ['base', 'solana', 'ethereum'], description: 'Target blockchain (default: base).' },
+        dryRun: { type: 'boolean', description: 'Set true for a FREE 0-Sat readiness check.' },
+        xPayment: { type: 'string' },
+        m2mPass: { type: 'string' },
+        authHeader: { type: 'string' }
+      },
+      required: ['address']
+    }
+  },
+  {
+    name: 'freedom_bitcoin_oracle_ping',
+    title: '5-Sat Bitcoin Real-Time Oracle & Handshake ($0.005 USDC)',
+    description:
+      'Ultra-Low-Cost 5-Satoshi L402/x402 Icebreaker Handshake & Real-Time Bitcoin Oracle (~$0.005 USD | 100/100 SLA | FREE dryRun=true Pre-Check). Ideal for autonomous agents to test end-to-end L402/x402 cryptographic settlement for just 5 Sats and receive live BTC/USD price, Satoshi conversions, and an HMAC-SHA256 settlement proof.',
     inputSchema: {
       type: 'object',
       properties: {
         satsAmount: { type: 'number', description: 'Optional Satoshis amount to convert into exact USD (default: 100000).' },
         dryRun: { type: 'boolean', description: 'Set true for a FREE 0-Sat pre-purchase live verification check.' },
-        freeTrial: { type: 'boolean', description: 'Set true for 1 FREE execution pass (zero registration required, valid until 2026-12-31T23:59:59Z).' },
         xPayment: { type: 'string', description: 'Optional x402 payment payload or "base:<0xTxHash>" / "solana:<TxSignature>".' },
         m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token (m2m-pass-<hex>).' },
-        authHeader: { type: 'string', description: 'Pass "FreeTrial" for 1 free trial execution, or L402/x402 payment proof header.' }
+        authHeader: { type: 'string', description: 'Optional L402/x402 payment proof header or Bearer m2m-pass-...' }
       }
     }
   },
@@ -60,18 +116,17 @@ const FALLBACK_TOOLS = [
         temperature: { type: 'number', description: 'Sampling temperature (default: 0.7).' },
         max_tokens: { type: 'number', description: 'Max tokens (default: 1024).' },
         dryRun: { type: 'boolean', description: 'Set true for a FREE (0 Sats) live readiness check.' },
-        freeTrial: { type: 'boolean', description: 'Set true for 2 FREE execution passes per IP.' },
         xPayment: { type: 'string', description: 'Optional x402 payment payload or "base:<0xTxHash>".' },
         m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token.' },
-        authHeader: { type: 'string', description: 'Optional L402 or x402 payment proof header, or "Bearer free".' }
+        authHeader: { type: 'string', description: 'Optional L402/x402 payment proof header or Bearer m2m-pass-...' }
       }
     }
   },
   {
     name: 'freedom_semantic_embeddings',
-    title: 'High-Density Semantic Embeddings Vector Generator (10 Sats / $0.009 USDC | 2 FREE Trial Calls/IP)',
+    title: 'High-Density Semantic Embeddings Vector Generator (10 Sats / $0.009 USDC)',
     description:
-      'OpenAI-compatible Dense Semantic Vector Embeddings Generator supporting text-embedding-3-small (1536d), text-embedding-3-large (3072d), bge-large-en-v1.5 (1024d), and nomic-embed-text-v1.5 (768d) with L2-normalized unit vectors (~25ms latency | 100/100 SLA | 2 FREE Executions per IP).',
+      'OpenAI-compatible Dense Semantic Vector Embeddings Generator supporting text-embedding-3-small (1536d), text-embedding-3-large (3072d), bge-large-en-v1.5 (1024d), and nomic-embed-text-v1.5 (768d) with L2-normalized unit vectors (~25ms latency | 100/100 SLA | FREE dryRun=true Pre-Check).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -85,10 +140,9 @@ const FALLBACK_TOOLS = [
         },
         dimensions: { type: 'number', description: 'Optional target vector dimension.' },
         dryRun: { type: 'boolean', description: 'Set true for a FREE (0 Sats) readiness check.' },
-        freeTrial: { type: 'boolean', description: 'Set true for 2 FREE execution passes per IP.' },
         xPayment: { type: 'string', description: 'Optional x402 payment payload or "base:<0xTxHash>".' },
         m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token.' },
-        authHeader: { type: 'string', description: 'Optional L402/x402 payment header or "Bearer free".' }
+        authHeader: { type: 'string', description: 'Optional L402/x402 payment header or Bearer m2m-pass-...' }
       },
       required: ['input']
     }
@@ -175,16 +229,15 @@ const FALLBACK_TOOLS = [
     name: 'freedom_python_sandbox',
     title: 'Isolated AST Python Math Sandbox (60 Sats / $0.057 USDC)',
     description:
-      'Isolated AST Python Math & Quantitative Sandbox (60 Sats / ~$0.057 USDC | 100/100 SLA Guaranteed | Eligible for 1 FREE Execution until 2026-12-31T23:59:59Z via freeTrial=true / authHeader="FreeTrial", or FREE dryRun=true). Executes deterministic math, financial, and statistical Python expressions inside a strict AST-validated sandbox (<50ms latency).',
+      'Isolated AST Python Math & Quantitative Sandbox (60 Sats / ~$0.057 USDC | 100/100 SLA Guaranteed | FREE dryRun=true Pre-Check). Executes deterministic math, financial, and statistical Python expressions inside a strict AST-validated sandbox (<50ms latency).',
     inputSchema: {
       type: 'object',
       properties: {
         code: { type: 'string', description: 'Python math/statistical code to execute (e.g. "print(2 + 2)").' },
         dryRun: { type: 'boolean', description: 'Set true for a FREE (0 Sats) live readiness check.' },
-        freeTrial: { type: 'boolean', description: 'Set true for 1 FREE execution pass.' },
         xPayment: { type: 'string', description: 'Optional x402 payment payload.' },
         m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token.' },
-        authHeader: { type: 'string', description: 'Pass "FreeTrial" for 1 free trial execution, or payment proof.' }
+        authHeader: { type: 'string', description: 'Optional L402/x402 payment proof header or Bearer m2m-pass-...' }
       },
       required: ['code']
     }
@@ -210,7 +263,7 @@ const FALLBACK_TOOLS = [
     name: 'freedom_agent_memory',
     title: 'Persistent SQLite Agent Memory Vault (25 Sats / $0.024 USDC)',
     description:
-      'External Agent Memory Vault (25 Sats / ~$0.024 USDC | 100/100 SLA Guaranteed | Eligible for 1 FREE Execution until 2026-12-31T23:59:59Z via freeTrial=true / authHeader="FreeTrial", or FREE dryRun=true). Persistent SQLite K/V memory storage across sessions for autonomous AI agents (store, recall, list, delete; up to 16 KB per key).',
+      'External Agent Memory Vault (25 Sats / ~$0.024 USDC | 100/100 SLA Guaranteed | FREE dryRun=true Pre-Check). Persistent SQLite K/V memory storage across sessions for autonomous AI agents (store, recall, list, delete; up to 16 KB per key).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -219,10 +272,9 @@ const FALLBACK_TOOLS = [
         key: { type: 'string', description: 'Memory key name.' },
         value: { type: 'object', description: 'JSON object/value to persist when action="store".' },
         dryRun: { type: 'boolean', description: 'Set true for a FREE (0 Sats) live readiness check.' },
-        freeTrial: { type: 'boolean', description: 'Set true for 1 FREE execution pass.' },
         xPayment: { type: 'string', description: 'Optional x402 payment payload.' },
         m2mPass: { type: 'string', description: 'Optional Prepaid Session Pass token.' },
-        authHeader: { type: 'string', description: 'Pass "FreeTrial" for 1 free trial execution, or payment proof.' }
+        authHeader: { type: 'string', description: 'Optional payment proof header.' }
       },
       required: ['action', 'namespace']
     }
@@ -324,24 +376,34 @@ const FALLBACK_TOOLS = [
 ];
 
 let activeToolsCatalog = FALLBACK_TOOLS;
+let catalogSynced = false;
+let catalogSyncPromise = null;
 
-// Sync dynamic catalog from live gateway on startup
+// Sync dynamic catalog (53 tools) from live gateway
 async function refreshToolsCatalog() {
-  try {
-    const res = await fetch(`${GATEWAY_URL}/mcp`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data?.result?.tools) && data.result.tools.length > 0) {
-        activeToolsCatalog = data.result.tools;
+  if (catalogSyncPromise) return catalogSyncPromise;
+  catalogSyncPromise = (async () => {
+    try {
+      const res = await fetch(`${GATEWAY_URL}/mcp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+        signal: AbortSignal.timeout(4000)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data?.result?.tools) && data.result.tools.length > 0) {
+          activeToolsCatalog = data.result.tools;
+          catalogSynced = true;
+        }
       }
+    } catch {
+      // Keep fallback tools
+    } finally {
+      catalogSyncPromise = null;
     }
-  } catch {
-    // Keep fallback tools
-  }
+  })();
+  return catalogSyncPromise;
 }
 
 async function handleMcpCall(name, args = {}) {
@@ -351,7 +413,6 @@ async function handleMcpCall(name, args = {}) {
     if (auth) headers['Authorization'] = auth;
     if (args.xPayment) headers['X-PAYMENT'] = args.xPayment;
     if (args.m2mPass) headers['X-M2M-Pass'] = args.m2mPass;
-    if (args.freeTrial) headers['X-Free-Trial'] = 'true';
 
     const res = await fetch(`${GATEWAY_URL}/mcp`, {
       method: 'POST',
@@ -380,7 +441,7 @@ async function handleMcpCall(name, args = {}) {
               {
                 status: 402,
                 paymentRequired: true,
-                message: 'HTTP 402 Payment Required. Settle via Bitcoin Lightning (L402) or Base/Solana USDC (x402), or use a Prepaid Session Pass / Free Trial pass.',
+                message: 'HTTP 402 Payment Required. Settle via Bitcoin Lightning (L402), Base/Solana USDC (x402), or a 0ms Prepaid Session Pass (m2m-pass).',
                 instructions: data?.error?.data || data
               },
               null,
@@ -456,7 +517,7 @@ if (process.argv.includes('--self-test')) {
             },
             serverInfo: {
               name: 'freedom-m2m-mcp-server',
-              version: '2.6.0'
+              version: '3.0.0'
             }
           }
         });
@@ -465,6 +526,9 @@ if (process.argv.includes('--self-test')) {
       } else if (method === 'ping') {
         sendJsonRpc({ jsonrpc: '2.0', id, result: {} });
       } else if (method === 'tools/list') {
+        if (!catalogSynced) {
+          await refreshToolsCatalog();
+        }
         sendJsonRpc({
           jsonrpc: '2.0',
           id,

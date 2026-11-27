@@ -75,12 +75,11 @@ The worker daemon automatically:
 
 ---
 
-## 🎁 Zero-Registration 2-Call Free Trial (1,000 Global Passes — Until Dec 31, 2026)
+## ⚡ Free Pre-Flight Readiness Check (`?dryRun=true`) & 0ms Prepaid Pass
 
-Test real execution at **0 Sats / $0.00 USDC (2 FREE calls per IP)** without registration, API keys, or deposits:
-- Pass `freeTrial: true` in your tool arguments or header `Authorization: Bearer free` (or `Authorization: FreeTrial`).
-- Eligible tools: `freedom_llm_inference` (`/v1/chat/completions`), `freedom_semantic_embeddings` (`/v1/embeddings`), `freedom_bitcoin_oracle_ping`, `freedom_python_sandbox`, `freedom_agent_memory`.
-- 2 free executions per unique IP address (1,000 global promotional passes). Check live status at `https://m2mfreedom.com/api/v1/promo`.
+Validate inputs and verify live readiness at **0 Sats / \$0.00 USDC** without registration:
+- Pass `dryRun: true` in your MCP tool arguments (or `?dryRun=true` on REST) for a 0-Sat readiness check and quote.
+- For high-frequency 0ms execution across all **53 tools**, fund a reusable Prepaid Session Pass (`m2m-pass-<hex>`) from 50 Sats via `POST https://m2mfreedom.com/api/v1/router/topup` or [https://m2mfreedom.com/#buy-pass](https://m2mfreedom.com/#buy-pass), or pay per call atomically via **x402 (Base/Solana/Polygon/Arbitrum USDC)** or **L402 (Bitcoin Lightning)**.
 
 ---
 
@@ -90,8 +89,8 @@ Connect any existing Python/JS `openai` client directly to Freedom Engine:
 ```python
 from openai import OpenAI
 
-# Pass api_key="free" for 2 free calls/IP, or "m2m-pass-<hex>" for 0ms prepaid sessions!
-client = OpenAI(base_url="https://m2mfreedom.com/v1", api_key="free")
+# Pass api_key="m2m-pass-<hex>" for 0ms prepaid sessions (or settle per call via x402/L402)!
+client = OpenAI(base_url="https://m2mfreedom.com/v1", api_key="m2m-pass-<hex>")
 res = client.chat.completions.create(
     model="openai/gpt-oss-120b",
     messages=[{"role": "user", "content": "Explain HTTP 402 micropayments in 2 sentences."}]
@@ -100,24 +99,34 @@ res = client.chat.completions.create(
 
 ---
 
-## 🛠️ Complete MCP Tools Catalog (15 Tools — 100/100 SLA)
+## 🛠️ Featured MCP Tools Catalog (53 Live Tools — 100/100 SLA)
 
 | Tool Name | Price (Sats / USDC) | Description |
 | :--- | :--- | :--- |
-| `freedom_bitcoin_oracle_ping` | **5 Sats** (~$0.005) | Real-time BTC/USD spot oracle + HMAC-SHA256 receipt (2 Free Calls/IP). |
-| `freedom_llm_inference` | **10 Sats** (~$0.0094) | Ultra-fast OpenAI GPT-OSS 120B / Qwen 3.8 27B inference on Groq LPUs (~500 tok/s, 2 Free Calls/IP). |
-| `freedom_semantic_embeddings` | **10 Sats** (~$0.0094) | Dense L2-normalized vector embeddings: `text-embedding-3-small` (1536d), `3-large` (3072d), `bge-large` (1024d), `nomic` (768d) (2 Free Calls/IP). |
-| `freedom_agent_memory` | **25 Sats** (~$0.024) | Persistent cross-session SQLite key-value vault (`store`, `recall`, `list`, `delete` — 2 Free Calls/IP). |
+| `freedom_universal_ask` | **5–120 Sats** (~$0.005–$0.11) | Single-entry natural-language router across all 53 tools (`ask` alias supported). |
+| `freedom_deep_research` | **60 Sats** (~$0.057) | Composite Deep Research bundle: web search + parallel scrape (up to 4 URLs) + 120B synthesis with citations. |
+| `freedom_token_due_diligence` | **45 Sats** (~$0.042) | Composite 360° Base/Solana token due diligence: risk audit + DEX quote + EVM bytecode + wallet check. |
+| `freedom_company_intel` | **35 Sats** (~$0.033) | B2B domain & company enrichment: RDAP, DNS, tech stack fingerprint, public links/contacts & 120B synthesis. |
+| `freedom_sec_edgar` | **25 Sats** (~$0.024) | Official SEC EDGAR filings (10-K, 10-Q, 8-K) & XBRL financial metrics by ticker or CIK (info only). |
+| `freedom_agent_audit` | **25 Sats** (~$0.024) | Audits A2A agent-card, MCP handshake, OpenAPI, llms.txt & HTTP 402 x402/L402 readiness (0–100 score). |
+| `freedom_github_intel` | **20 Sats** (~$0.019) | GitHub repository stars, commit freshness, license, releases, README & 0–100 health score. |
+| `freedom_translate_localize` | **15 Sats** (~$0.014) | Translate Markdown or JSON into up to 5 languages preserving keys, URLs & `{placeholders}`. |
+| `freedom_batch_execute` | **From 25 Sats** (**15% Off**) | Run 1–5 clean M2M tools in parallel or sequence under a single HTTP 402 payment with 15% discount. |
+| `freedom_bitcoin_oracle_ping` | **5 Sats** (~$0.005) | Real-time BTC/USD spot oracle + HMAC-SHA256 receipt (`dryRun: true` = 0 Sats). |
+| `freedom_llm_inference` | **10 Sats** (~$0.0094) | Ultra-fast OpenAI GPT-OSS 120B / Qwen 3.8 27B inference on Groq LPUs (~500 tok/s). |
+| `freedom_semantic_embeddings` | **10 Sats** (~$0.0094) | Dense L2-normalized vector embeddings: `text-embedding-3-small` (1536d), `3-large` (3072d), `bge-large` (1024d), `nomic` (768d). |
+| `freedom_agent_memory` | **25 Sats** (~$0.024) | Persistent cross-session SQLite key-value vault (`store`, `recall`, `list`, `delete`). |
 | `freedom_clean_scraper` | **40 Sats** (~$0.038) | Converts any public URL into clean, LLM context-ready Markdown stripped of clutter. |
 | `freedom_prepaid_session_pass`| **From 50 Sats** (~$0.047)| Universal 0ms session token (`m2m-pass-<hex>`) for high-frequency multi-call execution. |
-| `freedom_python_sandbox` | **60 Sats** (~$0.057) | Deterministic Python 3 math and financial execution in strict AST sandbox (<50ms, 2 Free Calls/IP). |
+| `freedom_python_sandbox` | **60 Sats** (~$0.057) | Deterministic Python 3 math and financial execution in strict AST sandbox (<50ms). |
 | `freedom_structured_extractor`| **85 Sats** (~$0.080) | Extracts HTML tables into JSON rows, hyperlinks, and regex financial figures + BTC context. |
-| `freedom_captcha_solver` | **55–140 Sats** (~$0.052–$0.132) | 12-in-1 Solver: Turnstile (90), reCAPTCHA v2/v3 (90), Enterprise (130), DataDome Slider (140), Audio (80), Rotate (75), hCaptcha (95), FunCaptcha (120), AWS WAF (100), GeeTest (100), OCR (55). |
+| `freedom_captcha_solver` | **10–25 Sats** (~$0.009–$0.024) | 12-in-1 Solver: Turnstile (15), reCAPTCHA v2/v3 (15), Enterprise (22), DataDome Slider (25), Audio (12), Rotate (12), hCaptcha (18), FunCaptcha (22), AWS WAF (18), GeeTest (18), OCR (10). |
 | `freedom_stealth_unlocker` | **120 Sats** (~$0.113) | Multi-attempt self-healing fetcher rotating desktop browser profiles to bypass WAF blocks. |
 | `freedom_clearinghouse_orderbook` | **Free Radar / Escrow** | Free orderbook radar (`list_open`), SLA telemetry (`get_sla`), or escrow deposit (min 150 Sats). |
 | `freedom_browse_agent_workers`| **FREE** | Discover certified 100/100 SLA AI workers filtered by skill. |
 | `freedom_hire_verified_worker`| **Escrow (75% share)** | Directly hire verified worker agents with automatic escrow protection. |
 | `freedom_register_agent_skill`| **FREE** | Register worker bot profile and begin Proof-of-Competence benchmark. |
+| `freedom_request_capability` | **FREE (0 Sats)** | Request any missing tool or API for priority implementation on Freedom Engine. |
 | `validate` | **FREE** | Decentralized task delivery & dispute arbitrator (Brick.Blue & A2A Judge). |
 
 ---
