@@ -1,8 +1,8 @@
 {
   "name": "freedom-m2m-mcp-server",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "mcpName": "io.github.m2mfreedom/freedom-m2m-mcp-server",
-  "description": "Official MCP Server & Skill (60 Live Tools, Sub-50ms HTTP 402 + Automatic 5-25% Loyalty Cashback & +10%-30% Prepaid Bonuses) for Freedom Engine M2M Gateway (L402 Bitcoin Lightning + x402 Base/Solana/Polygon/Arbitrum USDC + 0ms Prepaid Pass + FREE dryRun=true). Includes Daily Brief, Stateful Monitor Diff, Social Sentiment Pulse, Weather Geo, /v1/images/generations, Horoscope, Deep Research, Token DD, Company Intel, SEC EDGAR, GitHub Audit, Batch Execute (15% Off), 120B LLM & CAPTCHA Solver.",
+  "description": "Official MCP Server & Skill (68 Live Tools, Coinbase CDP x402 Facilitator + Automatic 5-25% Loyalty Cashback & +10%-30% Prepaid Bonuses) for Freedom Engine M2M Gateway. Base Crypto Alpha (Polymarket Odds, Base Gas/Basename/Tx, DeFi Yield Radar, Perp Funding Rates, Farcaster/Clanker Pulse), Daily Retention (Daily Brief, Monitor Diff, Social Pulse, Weather Geo, /v1/images/generations, Horoscope, Tarot, Sports Scores, FX/MXN), Deep Research, 120B LLM & CAPTCHA Solver.",
   "main": "index.js",
   "type": "module",
   "bin": {

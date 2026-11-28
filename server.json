@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.m2mfreedom/freedom-m2m-mcp-server",
   "title": "Freedom Engine M2M Gateway & Task Clearinghouse",
-  "description": "Zero-reg HTTP 402 M2M Gateway (60 AI Tools + 5-25% Auto Cashback & +30% Top-Up Bonuses): Daily Brief, Monitor Diff, Social Pulse, Weather, Horoscope, /v1/images/generations & 120B LLM.",
-  "version": "3.1.0",
+  "description": "Zero-reg HTTP 402 M2M Gateway (68 AI Tools + Coinbase CDP Bazaar + 5-25% Loyalty Cashback): Polymarket, Base Gas, DeFi Yields, Funding Rates, Farcaster Pulse, Sports, Tarot, Horoscope, Weather & 120B LLM.",
+  "version": "3.2.0",
   "homepage": "https://m2mfreedom.com",
   "repository": {
     "url": "https://github.com/m2mfreedom/freedom-m2m-mcp-server",

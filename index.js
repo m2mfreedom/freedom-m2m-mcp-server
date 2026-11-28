@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v3.1.0)
+ * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v3.2.0)
  * JSON-RPC 2.0 over stdio compatible with Claude Desktop, Cursor, Smithery, Glama, OpenCode.
  *
  * Supported Payment Rails:
@@ -517,7 +517,7 @@ if (process.argv.includes('--self-test')) {
             },
             serverInfo: {
               name: 'freedom-m2m-mcp-server',
-              version: '3.1.0'
+              version: '3.2.0'
             }
           }
         });
