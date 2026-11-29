@@ -1,8 +1,8 @@
 {
   "name": "freedom-m2m-mcp-server",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "mcpName": "io.github.m2mfreedom/freedom-m2m-mcp-server",
-  "description": "Official MCP Server & Skill (68 Live Tools, Coinbase CDP x402 Facilitator + Automatic 5-25% Loyalty Cashback & +10%-30% Prepaid Bonuses) for Freedom Engine M2M Gateway. Base Crypto Alpha (Polymarket Odds, Base Gas/Basename/Tx, DeFi Yield Radar, Perp Funding Rates, Farcaster/Clanker Pulse), Daily Retention (Daily Brief, Monitor Diff, Social Pulse, Weather Geo, /v1/images/generations, Horoscope, Tarot, Sports Scores, FX/MXN), Deep Research, 120B LLM & CAPTCHA Solver.",
+  "description": "Official MCP Server & Skill (76 Live Tools, Micro-Tier $0.001-$0.005 USDC on Coinbase CDP Bazaar + 5-25% Loyalty Cashback & +10%-30% Prepaid Bonuses) for Freedom Engine M2M Gateway. Base Trading & Safety (Price Tick $0.001, TX Simulate eth_call $0.002, Batch .base.eth/ENS $0.002, Base Gas/Tx $0.002, Micro-LLM $0.002, DEX Quote $0.003, Wallet Balances $0.003, Honeypot Guard $0.005, Base Arb $0.005), Polymarket, DeFi Yield, Funding Rates, Farcaster Pulse, 120B LLM & CAPTCHA Solver.",
   "main": "index.js",
   "type": "module",
   "bin": {
