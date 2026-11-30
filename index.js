@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v3.3.0)
+ * Freedom Engine M2M Gateway & Clearinghouse — Official MCP Server (v3.4.0)
  * JSON-RPC 2.0 over stdio compatible with Claude Desktop, Cursor, Smithery, Glama, OpenCode.
  *
  * Supported Payment Rails:
@@ -16,7 +16,7 @@ import readline from 'node:readline';
 const GATEWAY_URL = (process.env.FREEDOM_GATEWAY_URL || 'https://m2mfreedom.com').replace(/\/+$/, '');
 const DEFAULT_AUTH_HEADER = process.env.FREEDOM_AUTH_HEADER || '';
 
-// Static fallback catalog (live startup sync pulls all 76 tools from https://m2mfreedom.com/mcp)
+// Static fallback catalog (live startup sync pulls all 84 tools from https://m2mfreedom.com/mcp)
 const FALLBACK_TOOLS = [
   {
     name: 'freedom_universal_ask',
@@ -517,7 +517,7 @@ if (process.argv.includes('--self-test')) {
             },
             serverInfo: {
               name: 'freedom-m2m-mcp-server',
-              version: '3.3.0'
+              version: '3.4.0'
             }
           }
         });

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.m2mfreedom/freedom-m2m-mcp-server",
   "title": "Freedom Engine M2M Gateway & Task Clearinghouse",
-  "description": "Zero-reg HTTP 402 M2M Gateway (76 AI Tools, Micro-Tier $0.001-$0.005 USDC on Coinbase CDP Bazaar + 5-25% Loyalty Cashback): Price Tick, TX Simulate, Batch ENS/Basenames, DEX Quote, Wallet Balances, Honeypot Guard, Base Arb, Micro-LLM, Polymarket, DeFi Yields & 120B LLM.",
-  "version": "3.3.0",
+  "description": "Zero-reg HTTP 402 M2M Gateway (84 AI Tools, Wave 2 ERC-8183 ACP Evaluator & Agent Trust + Micro-Tier $0.001-$0.005 USDC on Coinbase CDP Bazaar + 5-25% Loyalty Cashback): ACP Eval, Agent Trust, Ephemeral Upload, Fact Verify, URL-to-MD, Prediction Arb, x402 Health, Macro/SEC EDGAR & Trading Suite.",
+  "version": "3.4.0",
   "homepage": "https://m2mfreedom.com",
   "repository": {
     "url": "https://github.com/m2mfreedom/freedom-m2m-mcp-server",
