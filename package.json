@@ -1,8 +1,8 @@
 {
   "name": "freedom-m2m-mcp-server",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "mcpName": "io.github.m2mfreedom/freedom-m2m-mcp-server",
-  "description": "Official MCP Server & Skill (84 Live Tools, Wave 2 Virtuals ERC-8183 ACP Evaluator & ERC-8004 Agent Trust + Micro-Tier $0.001-$0.005 USDC on Coinbase CDP Bazaar + 5-25% Loyalty Cashback) for Freedom Engine M2M Gateway.",
+  "description": "Official MCP Server & Skill (89 Live Tools, Wave 3 Free-Upstream B2B Lead Enrich/Aviation/Nutrition + Wave 2 Virtuals ERC-8183 ACP Evaluator & ERC-8004 Agent Trust + Micro-Tier $0.001-$0.005 USDC on Coinbase CDP Bazaar + 5-25% Loyalty Cashback) for Freedom Engine M2M Gateway.",
   "main": "index.js",
   "type": "module",
   "bin": {
