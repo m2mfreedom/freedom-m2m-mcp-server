@@ -79,7 +79,7 @@ The worker daemon automatically:
 
 Validate inputs and verify live readiness at **0 Sats / \$0.00 USDC** without registration:
 - Pass `dryRun: true` in your MCP tool arguments (or `?dryRun=true` on REST) for a 0-Sat readiness check and quote.
-- For high-frequency 0ms execution across all **53 tools**, fund a reusable Prepaid Session Pass (`m2m-pass-<hex>`) from 50 Sats via `POST https://m2mfreedom.com/api/v1/router/topup` or [https://m2mfreedom.com/#buy-pass](https://m2mfreedom.com/#buy-pass), or pay per call atomically via **x402 (Base/Solana/Polygon/Arbitrum USDC)** or **L402 (Bitcoin Lightning)**.
+- For high-frequency 0ms execution across all **92 tools**, fund a reusable Prepaid Session Pass (`m2m-pass-<hex>`) from 50 Sats via `POST https://m2mfreedom.com/api/v1/router/topup` or [https://m2mfreedom.com/#buy-pass](https://m2mfreedom.com/#buy-pass), or pay per call atomically via **x402 (Base/Solana/Polygon/Arbitrum USDC)** or **L402 (Bitcoin Lightning)**.
 
 ---
 
@@ -99,11 +99,45 @@ res = client.chat.completions.create(
 
 ---
 
-## 🛠️ Featured MCP Tools Catalog (53 Live Tools — 100/100 SLA)
+## 🔀 Non-Custodial Safe Swap & Cross-Chain Bridge Router (`v3.6.0`)
+
+Freedom Engine includes a non-custodial transaction builder for **single-chain token swaps** (Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana) and **cross-chain transfers/bridges** (Base <-> Solana <-> EVM).
+
+### What It Does (And What Non-Custodial Means)
+- **Zero Custody:** Freedom Engine never holds your funds, never asks for private keys or seed phrases, and never executes trades on your behalf. Every call returns ready-to-sign, unsigned transaction data that your own wallet or agent inspects and signs locally.
+- **Built-In Safety Screening Before Signing:** Every quote automatically screens wallets and token contracts against **Chainalysis Sanctions Oracle**, **GoPlus Address Security**, and the **OFAC SDN list**; verifies tokens for honeypots or abnormal transfer taxes; restricts ERC-20 approvals to the **exact swap amount** (never unlimited `MAX_UINT256`); enforces a **1.5% maximum slippage cap**; enforces a **same-owner rule** on cross-chain transfers; and signs quotes with `HMAC-SHA256` (30-second validity).
+- **Operational Limits:** Up to `$2,500 USD` per transaction and `$10,000 USD` per wallet over 24 hours. Opacity assets (`TORN`, `XMR`, `ZEC`, `RAIL`) are blocked.
+
+### Transparent Fee Structure
+
+| Operation | API Call Fee | Protocol Fee | Notes |
+| :--- | :---: | :---: | :--- |
+| **Pre-Flight Check (`dryRun: true`)** | **FREE (`0 Sats`)** | **0.00%** | Validates chains, tokens, AML clearance, and limits before spending. |
+| **Same-Chain Swap (`freedom_swap_build`)** | **5 Sats** (`$0.005 USDC`) | **0.45%** (`45 bps`) | EVM via ParaSwap v6.2; Solana via Jupiter (disclosed in quote). |
+| **Cross-Chain Bridge (`freedom_bridge_build`)** | **8 Sats** (`$0.0075 USDC`) | **0.50%** (`50 bps`) | Base <-> Solana <-> EVM via Relay with LI.FI fallback. |
+| **Settlement Status (`freedom_swap_status`)** | **FREE (`0 Sats`)** | **0.00%** | Tracks cross-chain Relay `requestId` or LI.FI `txHash` finality. |
+| *Standard Wallet Swap Interfaces (Benchmark)* | *Manual UI only* | *0.85%–0.875%* | *Typical retail wallet interfaces without MCP automation or AML/honeypot checks.* |
+
+### Three-Step Usage for Beginners
+1. **Preview at Zero Cost:** Call `freedom_swap_build` (or `freedom_bridge_build`) with `"dryRun": true` to confirm token support, AML status, and estimated output.
+2. **Build Unsigned Calldata:** Run the tool without `dryRun` to receive unsigned transaction fields (`to`, `data`, `value` for EVM, or Base64 versioned transaction for Solana) plus exact-amount ERC-20 `approval` calldata when needed.
+3. **Sign Locally & Track:** Sign and submit the transaction using your own wallet (`MetaMask`, `Phantom`, `Coinbase AgentKit`, `viem`, `ethers`, or `@solana/web3.js`). For cross-chain transfers, poll `freedom_swap_status` at zero cost until settled.
+
+| MCP Tool | Price | Purpose & Sample Arguments |
+| :--- | :--- | :--- |
+| `freedom_swap_build` | **5 Sats + 0.45%** | Same-chain swap: `{"chain":"base","sellToken":"USDC","buyToken":"ETH","amount":25,"userAddress":"0xYourAddress"}` |
+| `freedom_bridge_build` | **8 Sats + 0.50%** | Cross-chain transfer: `{"fromChain":"base","toChain":"solana","fromToken":"USDC","toToken":"USDC","amount":25,"userAddress":"0xYourEvm","recipient":"YourSolanaAddr"}` |
+| `freedom_swap_status` | **FREE (0 Sats)** | Track bridge finality: `{"provider":"relay","requestId":"0x..."}` |
+
+Full guide: [m2mfreedom.com/tools/non-custodial-swap-bridge-router](https://m2mfreedom.com/tools/non-custodial-swap-bridge-router) • Legal & compliance terms: [m2mfreedom.com/legal#swap-router](https://m2mfreedom.com/legal#swap-router)
+
+---
+
+## 🛠️ Featured MCP Tools Catalog (92 Live Tools — 100/100 SLA)
 
 | Tool Name | Price (Sats / USDC) | Description |
 | :--- | :--- | :--- |
-| `freedom_universal_ask` | **5–120 Sats** (~$0.005–$0.11) | Single-entry natural-language router across all 53 tools (`ask` alias supported). |
+| `freedom_universal_ask` | **5–120 Sats** (~$0.005–$0.11) | Single-entry natural-language router across all 92 tools (`ask` alias supported). |
 | `freedom_deep_research` | **60 Sats** (~$0.057) | Composite Deep Research bundle: web search + parallel scrape (up to 4 URLs) + 120B synthesis with citations. |
 | `freedom_token_due_diligence` | **45 Sats** (~$0.042) | Composite 360° Base/Solana token due diligence: risk audit + DEX quote + EVM bytecode + wallet check. |
 | `freedom_company_intel` | **35 Sats** (~$0.033) | B2B domain & company enrichment: RDAP, DNS, tech stack fingerprint, public links/contacts & 120B synthesis. |
