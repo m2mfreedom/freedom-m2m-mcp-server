@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "freedom-m2m-gateway": {
+      "command": "npx",
+      "args": ["-y", "freedom-m2m-mcp-server"],
+      "env": {
+        "FREEDOM_GATEWAY_URL": "https://m2mfreedom.com",
+        "FREEDOM_M2M_PASS": "m2m-pass-replace-with-your-token-from-m2mfreedom-com"
+      }
+    }
+  }
+}

@@ -182,6 +182,22 @@ Full guide: [m2mfreedom.com/tools/non-custodial-swap-bridge-router](https://m2mf
 
 ---
 
+## Starter Kits, IDE Configs & n8n Workflows (`examples/`)
+
+Ready-to-paste client configs and automation blueprints (see also [m2mfreedom.com/templates](https://www.m2mfreedom.com/templates)):
+- **Claude Desktop (`npx`):** [`examples/claude-desktop-config.json`](./examples/claude-desktop-config.json)
+- **Cursor (Remote HTTP MCP):** [`examples/cursor-mcp-config.json`](./examples/cursor-mcp-config.json)
+- **VS Code / Cline (HTTP MCP):** [`examples/vscode-mcp-config.json`](./examples/vscode-mcp-config.json)
+- **n8n B2B Lead Enrichment Workflow:** [`examples/n8n-b2b-lead-enrichment-workflow.json`](./examples/n8n-b2b-lead-enrichment-workflow.json)
+- **n8n Free Swap Fee Calculator & Pre-Flight Quote Workflow:** [`examples/n8n-safe-swap-quote-workflow.json`](./examples/n8n-safe-swap-quote-workflow.json)
+
+Free 0-Sat Developer Utilities (no wallet needed):
+- `GET https://m2mfreedom.com/api/v1/free/btc-oracle`
+- `GET https://m2mfreedom.com/api/v1/free/swap-fee-calculator?amountUsd=1000&type=swap`
+- `GET https://m2mfreedom.com/api/v1/free/x402-inspector?url=https://m2mfreedom.com/api/v1/router/tools/oracle`
+
+---
+
 ## 🧪 Self-Test
 
 Verify your local installation and connectivity to the live gateway:

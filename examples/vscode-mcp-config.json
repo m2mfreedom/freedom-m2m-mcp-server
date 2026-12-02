@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "freedom-m2m-remote": {
+      "type": "http",
+      "url": "https://m2mfreedom.com/mcp?key=m2m-pass-replace-with-your-token-from-m2mfreedom-com"
+    }
+  }
+}

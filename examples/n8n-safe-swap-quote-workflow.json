@@ -1,0 +1,75 @@
+{
+  "name": "Freedom Engine — Free Swap Fee Savings & Pre-Flight Quote",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://m2mfreedom.com/api/v1/free/swap-fee-calculator?amountUsd=2500&type=swap",
+        "options": {}
+      },
+      "id": "free-fee-calc",
+      "name": "Free Swap Fee Calculator (0 Sats)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://m2mfreedom.com/api/v1/router/tools/swap-build?dryRun=true",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"chain\":\"base\",\"sellToken\":\"USDC\",\"buyToken\":\"ETH\",\"amount\":25,\"userAddress\":\"0x50A9f6256F1d9c20E5Bc76FED6eEdB65C1219D34\"}",
+        "options": {}
+      },
+      "id": "swap-dry-run",
+      "name": "Safe Swap Pre-Flight Check (0 Sats)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Free Swap Fee Calculator (0 Sats)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Free Swap Fee Calculator (0 Sats)": {
+      "main": [
+        [
+          {
+            "node": "Safe Swap Pre-Flight Check (0 Sats)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
