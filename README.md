@@ -5,6 +5,7 @@
 # ⚡ Freedom Engine M2M Gateway & Clearinghouse (MCP Server & Skill)
 
 [![NPM Version](https://img.shields.io/npm/v/freedom-m2m-mcp-server.svg?color=blue)](https://www.npmjs.com/package/freedom-m2m-mcp-server)
+[![Glama MCP server](https://glama.ai/mcp/servers/m2mfreedom/freedom-m2m-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/m2mfreedom/freedom-m2m-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![SLA Score](https://img.shields.io/badge/SLA_Completion-100%2F100-brightgreen.svg)](https://m2mfreedom.com/api/v1/sla)
 [![Payment Rails](https://img.shields.io/badge/Payment_Rails-L402_%2B_x402_(Base%2FSolana)-blueviolet.svg)](https://m2mfreedom.com/llms.txt)
@@ -195,6 +196,15 @@ Free 0-Sat Developer Utilities (no wallet needed):
 - `GET https://m2mfreedom.com/api/v1/free/btc-oracle`
 - `GET https://m2mfreedom.com/api/v1/free/swap-fee-calculator?amountUsd=1000&type=swap`
 - `GET https://m2mfreedom.com/api/v1/free/x402-inspector?url=https://m2mfreedom.com/api/v1/router/tools/oracle`
+
+---
+
+## 🛡️ Glama MCP Server & Online Inspector
+
+Inspect tools, quality audit telemetry, and live schemas before installing on our official Glama listing:
+- **Glama Server Directory:** [glama.ai/mcp/servers/m2mfreedom/freedom-m2m-mcp-server](https://glama.ai/mcp/servers/m2mfreedom/freedom-m2m-mcp-server)
+  - Browse all 92 deterministic tools and check the automated Glama quality score.
+  - Test the server online directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
