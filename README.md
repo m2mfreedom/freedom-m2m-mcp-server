@@ -9,6 +9,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![SLA Score](https://img.shields.io/badge/SLA_Completion-100%2F100-brightgreen.svg)](https://m2mfreedom.com/api/v1/sla)
 [![Payment Rails](https://img.shields.io/badge/Payment_Rails-L402_%2B_x402_(Base%2FSolana)-blueviolet.svg)](https://m2mfreedom.com/llms.txt)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-m2mfreedom-freedom-m2m-mcp-server-1560f943/badge.svg)](https://www.tensorblock.co/mcp/servers/github-m2mfreedom-freedom-m2m-mcp-server-1560f943)
+
 
 Official **Model Context Protocol (MCP)** server and **Agent Skill** (`SKILL.md`) for **Freedom Engine** ([https://m2mfreedom.com](https://m2mfreedom.com)).
 
